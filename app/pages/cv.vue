@@ -192,6 +192,9 @@ const { total, duration } = useExperience(experience)
 .skills__name { font-weight: 700; }
 
 @media print {
+  /* The theme paints inline backgrounds after hydration; print must override them. */
+  :global(html:root) { background: #fff !important; color-scheme: light; transition: none; }
+  :global(html body) { background: #fff !important; transition: none; }
   .page { padding: 0; background: #fff; }
   .toolbar { display: none; }
   .sheet {
@@ -202,14 +205,13 @@ const { total, duration } = useExperience(experience)
     line-height: 1.45;
   }
 
-  /* A whole section must be free to flow across a page break: keeping one intact
-     pushed Experience onto a page of its own and stretched the CV to three sheets.
-     Only the smaller blocks stay whole, and a heading never ends up alone at the
-     bottom of a page. */
+  /* Long jobs must flow between pages; only headings and individual bullets stay
+     together so a growing experience list cannot leave half a sheet empty. */
   .sect { break-inside: auto; margin-bottom: 18px; }
   .sect__title { break-after: avoid; }
-  .entry { break-inside: avoid; margin-bottom: 12px; }
+  .entry { break-inside: auto; margin-bottom: 12px; }
   .entry__title, .entry__period { break-after: avoid; }
+  .entry__list li { break-inside: avoid; }
   .text :deep(p) { orphans: 2; widows: 2; }
 }
 
